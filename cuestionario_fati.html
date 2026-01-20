@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario Interactivo – Cuidado en Enfermería</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    .question {
+      margin-bottom: 25px;
+    }
+    .question p {
+      font-weight: bold;
+    }
+    label {
+      display: block;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+    button {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: block;
+      margin: 30px auto 0;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    .feedback {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 6px;
+      display: none;
+    }
+    .correct {
+      background: #d4edda;
+      color: #155724;
+    }
+    .incorrect {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    #result {
+      text-align: center;
+      font-size: 20px;
+      margin-top: 30px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="startScreen">
+    <h1>¿Estás lista amooooor? 💕</h1>
+    <p style="text-align:center; font-size:18px;">Este cuestionario es para aprender con calma y con amor.</p>
+    <button onclick="startQuiz()">Sí, vamos 💙</button>
+  </div>
+
+  <div class="container" id="quizScreen" style="display:none;">
+    <h1>Cuestionario interactivo<br>La noción del cuidado en enfermería</h1>
+    <form id="quiz"></form>
+    <button onclick="checkAnswers()">Enviar respuestas</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function startQuiz() {
+      document.getElementById('startScreen').style.display = 'none';
+      document.getElementById('quizScreen').style.display = 'block';
+    }
+
+    const questions = [
+      { q: "¿Cuál es el eje central de la enfermería?", options: ["La tecnología", "La investigación", "El cuidado", "La administración"], answer: 2, explanation: "El cuidado es el eje central de la enfermería y define su identidad profesional." },
+      { q: "El cuidado en enfermería es principalmente:", options: ["Un acto mecánico", "Una relación humana consciente e intencionada", "Una orden médica", "Un proceso administrativo"], answer: 1, explanation: "El cuidado implica una relación humana orientada al bienestar y la dignidad del paciente." },
+      { q: "¿Quién formalizó el cuidado profesional en el siglo XIX?", options: ["Jean Watson", "Dorothea Orem", "Florence Nightingale", "Madeleine Leininger"], answer: 2, explanation: "Florence Nightingale sentó las bases de la enfermería profesional." },
+      { q: "El cuidado holístico considera:", options: ["Solo lo físico", "Solo lo emocional", "Todas las dimensiones del ser humano", "Solo la enfermedad"], answer: 2, explanation: "El cuidado holístico integra lo físico, psicológico, social y espiritual." },
+      { q: "La teoría del cuidado humano fue propuesta por:", options: ["Jean Watson", "Dorothea Orem", "Florence Nightingale", "Madeleine Leininger"], answer: 0, explanation: "Jean Watson considera el cuidado como el ideal moral de la enfermería." },
+      { q: "¿Qué teoría enfatiza el respeto a la cultura del paciente?", options: ["Autocuidado", "Cuidado cultural", "Cuidado humano", "Teoría ambiental"], answer: 1, explanation: "El cuidado cultural respeta valores y creencias del paciente." },
+      { q: "La teoría del autocuidado busca principalmente:", options: ["Dependencia", "Autonomía del paciente", "Control institucional", "Reducción de costos"], answer: 1, explanation: "Promueve la autonomía del paciente." },
+      { q: "El fundamento filosófico que reconoce la dignidad humana es:", options: ["Fenomenología", "Humanismo", "Legalidad", "Economía"], answer: 1, explanation: "El humanismo reconoce a la persona como un ser único y digno." },
+      { q: "La ética del cuidado implica:", options: ["Rapidez", "Responsabilidad moral", "Productividad", "Jerarquía"], answer: 1, explanation: "Se basa en la responsabilidad moral." },
+      { q: "La fenomenología se enfoca en:", options: ["El diagnóstico", "La experiencia vivida del paciente", "Los costos", "La administración"], answer: 1, explanation: "Busca comprender la experiencia del paciente." },
+      { q: "El cuidado en la práctica enfermera incluye:", options: ["Desinterés", "Escucha activa", "Distancia emocional", "Automatización"], answer: 1, explanation: "La escucha activa es esencial." },
+      { q: "Una implicación física del cuidado es:", options: ["Empatía", "Cansancio", "Justicia", "Autonomía"], answer: 1, explanation: "El cuidador puede presentar cansancio y desgaste." },
+      { q: "Las implicaciones emocionales incluyen:", options: ["Indiferencia", "Carga emocional y empatía", "Solo descanso", "Normas legales"], answer: 1, explanation: "Incluyen carga emocional y empatía." },
+      { q: "La perspectiva social del cuidado considera:", options: ["Al paciente aislado", "El contexto familiar y comunitario", "Solo la enfermedad", "La economía"], answer: 1, explanation: "Integra familia y comunidad." },
+      { q: "La perspectiva económica busca:", options: ["Eliminar recursos", "Optimizar recursos", "Aumentar costos", "Reducir calidad"], answer: 1, explanation: "Busca eficiencia sin perder calidad." },
+      { q: "La perspectiva política reconoce el cuidado como:", options: ["Un privilegio", "Un derecho humano", "Una obligación privada", "Un servicio opcional"], answer: 1, explanation: "El cuidado es un derecho humano." },
+      { q: "Un principio ético fundamental es:", options: ["Rentabilidad", "Autonomía", "Jerarquía", "Productividad"], answer: 1, explanation: "La autonomía respeta decisiones del paciente." },
+      { q: "La responsabilidad legal implica evitar:", options: ["Comunicación", "Negligencia", "Empatía", "Respeto"], answer: 1, explanation: "Evitar negligencia e impericia." },
+      { q: "La dimensión espiritual se relaciona con:", options: ["Medicamentos", "Creencias y valores", "Economía", "Procedimientos"], answer: 1, explanation: "Se relaciona con creencias y sentido de vida." },
+      { q: "Cuidar, según la enfermería, significa:", options: ["Solo hacer procedimientos", "Estar, comprender y acompañar", "Controlar", "Administrar"], answer: 1, explanation: "Cuidar es acompañar con humanidad." }
+    ];
+
+    const form = document.getElementById('quiz');
+    questions.forEach((item, index) => {
+      const div = document.createElement('div');
+      div.className = 'question';
+      div.innerHTML = `<p>${index + 1}. ${item.q}</p>` + item.options.map((opt, i) => `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`).join('') + `<div class="feedback" id="feedback${index}"></div>`;
+      form.appendChild(div);
+    });
+
+    function checkAnswers() {
+      let score = 0;
+      questions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const feedback = document.getElementById(`feedback${index}`);
+        if (selected) {
+          if (parseInt(selected.value) === item.answer) {
+            score++;
+            feedback.className = 'feedback correct';
+            feedback.innerHTML = 'Felicidades mi amor 💙';
+          } else {
+            feedback.className = 'feedback incorrect';
+            feedback.innerHTML = `Ouch amor 😅, pero te lo explico: ${item.explanation}`;
+          }
+          feedback.style.display = 'block';
+        }
+      });
+
+      let finalMessage = '';
+      if (score <= 5) finalMessage = 'No te desanimes mi niña, debes de estar orgullosa de tu esfuerzo. ¿Lo volvemos a intentar?';
+      else if (score <= 10) finalMessage = 'Muy bien amor, puedes hacerlo mucho mejor, pero no te preocupes, respira, confía en ti y vamos de nuevo.';
+      else if (score <= 15) finalMessage = 'Woooooow amor, vas muy bien, solo trata de repasar las preguntas en las que fallaste, chiii.';
+      else finalMessage = 'Wow amoooooor eres una niña super inteligente, eres espectacular, estoy orgulloso de ti, te amooooo.';
+
+      document.getElementById('result').innerHTML = `Resultado final: ${score} de ${questions.length}<br><br>${finalMessage}`;
+    }
+  </script>
+</body>
+</html>
